@@ -1840,11 +1840,11 @@ PaGrave: {
 }
 
 ApotheosisPin: {
-	// DisplayName: Apotheosis Pin
-	// Tooltip: ""
+	DisplayName: Alfinete de Apoteose
+	Tooltip: ""
 }
 
 SnailPin: {
-	// DisplayName: Snail Pin
-	// Tooltip: ""
+	DisplayName: Alfinete de Caracol
+	Tooltip: ""
 }
