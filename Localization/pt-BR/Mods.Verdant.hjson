@@ -232,14 +232,14 @@ GenConfigs: {
 
 Interests: {
 	ApotheosisInterest: {
-		// 0: There you are. So, I was walking around the deep underground, right, when I found this place. Wet, warm, flowery. Suddenly, I hear a voice. 'Hello, traveler', or something. I ran until I couldn't hear it anymore.
-		// 1: I've been told...they were right there, yes. Uh. You ever have a statue talk to you? I don't. I'd like to not repeat that. But if you want someone to speak to you, I guess that's a solid bet.
-		// 2: Should be here. Okay, so, I was finally having a pretty relaxed time walking around this nice, calm area...if wet. Then, big, BIG statue appears. Like, outta nowhere. I freaked out and fell down a big hole, and I don't remember much after that.
+		0: Aí está você. Então, eu estava caminhando pelas profundezas subterrâneas, certo, quando eu encontrei esse lugar. Molhado, morno, florido. De repente, eu ouço uma voz. 'Olá, viajante', ou algo do tipo. Eu corri até não conseguir mais ouvi-la.
+		1: Me disseram... ela estava logo ali, sim. Hum. Uma estátua já falou com você alguma vez? Comigo nunca. E gostaria de nunca repetir aquilo. Mas se você quiser alguém pra conversar com você, acho que é uma aposta válida.
+		2: Deve ser por aqui. Ok, então, eu estava finalmente tendo um momento tranquilo caminhando por essa área calma... apesar de molhada. E então, uma estátua grande, ENORME aparece. Tipo, do nada. Eu entrei em pânico e caí num buraco enorme, e não lembro de muito depois disso.
 	}
 
 	SnailInterest: {
-		// 0: Here...you...go. I like to think I'm partial to artwork, right? So, I was walking, trying not to fall in big puddles of water, and then I see in the distance this big...snail. Like, a statue. It was really cool. There was a plaque on it that kept changing, though...
-		// 1: Right around there. Not often do I get a story that's pretty easy. Big, jungly place, but nice instead of awful. Big, slightly overgrown statue of a snail. Cool! No hijinx this time. Should be enough for me.
-		// 2: There it is! Okay, so, I was out, doing long distance running so to speak, when I trip and fall on this lush, almost fabric like leafage. Lovely! In front of me, what looked like a shrine to a snail. Anything's a sight for sore legs when you run that much, I suppose.
+		0: Aqui... está. Eu gosto de pensar que tenho uma queda por obras de arte, certo? Então, eu tava caminhando, tentando não cair em grandes poças de água, e então eu avisto ao longe esse grande... caracol. Tipo, uma estátua. Era bem legal. Entretanto, tinha uma placa nela que ficava mudando...
+		1: Por ali. Não é sempre que eu consigo uma história que seja bem fácil. Um lugar grande e silvestre, mas agradável em vez de horrível. Uma estátua de caracol grande e meio coberta de mato. Legal! Sem perrengues dessa vez. Deve ser o bastante pra mim.
+		2: Aqui está! Certo, então, eu estava fazendo uma corrida de longa distância, digamos assim, quando eu tropecei e caí nessa folhagem exuberante, que quase parece tecido. Encantadora! Na minha frente, o que parecia um santuário para um caracol. Suponho que qualquer coisa é um alívio para as pernas quando você corre tanto.
 	}
 }
