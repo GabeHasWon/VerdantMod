@@ -3,9 +3,18 @@
 Additions:
 - Added Lush and Mysteria Bowls
 - Added seven new craftable foods - Berry Bowl Bowl, Dropberry Walnut Dip, Fresh Salad, Grapecherry Broth Bowl, Honeyed Mystuber Bowl, Sweet Soup Bowl and Waterberry Jam
+- Added naturally growing tiles for Mystuber, Dropberry, Grapecherry (finally obtainable!), Bowlfruit
+- Added crossmod Mod.Call support for the mod's Bee/Flower system, allowing other mods to add in custom tiles which bees move to and allowing for custom 'on pollinate' behaviour
+- Added support for Spirit Reforged's gen configuration for the new tiles
 
 Changes:
-- Improved the sprites for the Red Petal, Bowlfruit, Grapecherry and Waterberry
+- Improved the sprites for the Red Petal, Bowlfruit, Grapecherry and Waterberry items
 - Made both Lush Leaf and Lush Soil blocks easier to break, now are like Dirt or Mud
 - Added recipe for Lush Fences
-- Fixed an issue where either of Verdant's rope tiles would place very rapidly if the rope they're building off of has other ropes but themselves
+- Fixed an issue where either of Verdant's rope tiles would place very rapidly if the rope they're building off of includes other ropes (of any kind)
+- Updated Portuguese localization
+- Fixed an issue where Verdant vines that can drop items (such as with the Expert Guide to Plant Cordage) didn't work for vines under the one broken, causing significantly less items to drop
+- Allowed verdant leaf walls to grow various mounted flowers alongside Bowlfruits - these growths have a local area cap so it's not too dense of a growth
+- Massively nerfed Walnut buff time (from 5 minutes to 15 seconds), but they drop in stacks of 15-22 instead of 1-4
+- Fixed an issue during worldgen where vines would mostly place on incorrect tiles, severely reducing their consistency
+- Fixed texture bleed issue on one frame of the Mysteria treetop

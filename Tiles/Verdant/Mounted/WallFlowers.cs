@@ -11,6 +11,11 @@ using Verdant.Walls;
 
 namespace Verdant.Tiles.Verdant.Mounted;
 
+public class MountedFlowerSet
+{
+    internal static bool[] MountedFlower = TileID.Sets.Factory.CreateBoolSet();
+}
+
 public class Flower_2x2 : ModTile, IFlowerTile
 {
     public override void SetStaticDefaults()
@@ -19,6 +24,7 @@ public class Flower_2x2 : ModTile, IFlowerTile
         Main.tileLavaDeath[Type] = true;
         Main.tileNoAttach[Type] = true;
 
+        MountedFlowerSet.MountedFlower[Type] = true;
         TileID.Sets.FramesOnKillWall[Type] = true;
 
         TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3Wall);
@@ -87,6 +93,7 @@ public class Flower_3x3 : ModTile, IFlowerTile
         Main.tileLavaDeath[Type] = true;
 
         TileID.Sets.FramesOnKillWall[Type] = true; //Kill on wall kill
+        MountedFlowerSet.MountedFlower[Type] = true;
 
         TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
         TileObjectData.newTile.LavaDeath = true;

@@ -76,3 +76,6 @@ LightbulbLeaves.MapEntry: "{$VerdantGrassLeaves.MapEntry}"
 TrimmedOvergrownBricks.MapEntry: Trimmed Overgrown Bricks
 PuffDresser.MapEntry: Puff Dresser
 Graves.MapEntry: Graves
+DropberryTile.MapEntry: Dropberry Tile
+MystuberTile.MapEntry: Mystuber Tile
+BowlfruitTile.MapEntry: Bowlfruit Tile

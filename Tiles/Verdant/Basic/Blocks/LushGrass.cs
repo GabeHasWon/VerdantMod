@@ -13,6 +13,7 @@ public class LushGrass : ModTile, IVerdantGrassTile
 
         Main.tileBrick[Type] = true;
 
+        TileID.Sets.CanBeDugByShovel[Type] = true;
         TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<LushSoil>();
         TileID.Sets.NeedsGrassFraming[Type] = true;
     }

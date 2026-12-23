@@ -15,5 +15,6 @@ public class LushSoil : ModTile
 
         MineResist = 0.5f;
         Main.tileBrick[Type] = true;
+        TileID.Sets.CanBeDugByShovel[Type] = true;
     }
 }

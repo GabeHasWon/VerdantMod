@@ -30,10 +30,5 @@ public class MarigoldTile : ModTile, IFlowerTile
     public Vector2[] GetOffsets() => [new Vector2(16, 13)];
     public bool IsFlower(int i, int j) => true;
     public Vector2[] OffsetAt(int i, int j) => GetOffsets();
-
-    public bool OnPollenate(int i, int j)
-    {
-        (TileEntity.ByPosition[new Point16(i, j)] as MarigoldTE).coinTimes.Add(MarigoldTE.CoinTimeMax);
-        return true;
-    }
+    public void OnPollenate(int i, int j) => (TileEntity.ByPosition[new Point16(i, j)] as MarigoldTE).coinTimes.Add(MarigoldTE.CoinTimeMax);
 }

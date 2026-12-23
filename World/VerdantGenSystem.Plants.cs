@@ -2,7 +2,9 @@
 using SpiritReforged.Content.Underground.Tiles;
 using System;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
+using Verdant.Items.Verdant.Food;
 using Verdant.Tiles;
 using Verdant.Tiles.Verdant.Basic;
 using Verdant.Tiles.Verdant.Basic.Blocks;
@@ -95,7 +97,7 @@ public partial class VerdantGenSystem
     {
         return [
             new Vector2(adjPos.X, adjPos.Y - yMod),
-            new Vector2(((adjPos.X + end.X) / 2), midPointY - yMod),
+            new Vector2((adjPos.X + end.X) / 2, midPointY - yMod),
             new Vector2(end.X, end.Y - yMod),
         ];
     }
@@ -109,16 +111,21 @@ public partial class VerdantGenSystem
             for (int j = VerdantArea.Y; j < VerdantArea.Bottom; ++j)
             {
                 bool puff = VerdantGrassLeaves.CheckPuffMicrobiome(i, j, 1.25f);
+                Tile cur = Main.tile[i, j];
 
-                if (TileHelper.ActiveType(i, j, ModContent.TileType<VerdantGrassLeaves>()))
+                if (TileHelper.ActiveType(i, j, ModContent.TileType<VerdantGrassLeaves>()) && (cur.Slope == SlopeType.Solid || cur.TopSlope) && !Main.tile[i, j + 1].HasTile)
                 {
-                    //Vines
-                    if (!Framing.GetTileSafely(i, j + 1).HasTile && !Framing.GetTileSafely(i, j + 1).BottomSlope && WorldGen.genRand.Next(5) <= VerdantGenConfiguration.VinesChance)
+                    if (WorldGen.genRand.NextBool(VerdantGenConfiguration.DropberryChance)) // Dropberry
+                        WorldGen.PlaceTile(i, j + 1, ModContent.TileType<DropberryTile>(), true);
+                    else if (WorldGen.genRand.Next(5) <= VerdantGenConfiguration.VinesChance) // Vines
                     {
                         int length = WorldGen.genRand.Next(4, 20);
                         bool strong = WorldGen.genRand.NextBool(VerdantGenConfiguration.VineStrongChance);
-
                         int type = strong ? ModContent.TileType<VerdantStrongVine>() : ModContent.TileType<VerdantVine>();
+
+                        if (WorldGen.genRand.NextBool(VerdantGenConfiguration.GrapecherryVineChance))
+                            type = ModContent.TileType<GrapecherryVine>();
+
                         if (puff)
                             type = ModContent.TileType<PuffVine>();
 
@@ -134,12 +141,14 @@ public partial class VerdantGenSystem
                             if (strong)
                                 Framing.GetTileSafely(i, j + l).TileFrameY = (short)(WorldGen.genRand.Next(4) * 18);
                         }
+
                         continue;
                     }
                 }
 
                 //lightbulb
-                bool doPlace = Helper.AreaClear(i, j - 2, 2, 2) && TileHelper.ActiveTypeNoTopSlope(i, j, ModContent.TileType<VerdantGrassLeaves>()) && TileHelper.ActiveTypeNoTopSlope(i + 1, j, ModContent.TileType<VerdantGrassLeaves>());
+                bool doPlace = Helper.AreaClear(i, j - 2, 2, 2) && TileHelper.ActiveTypeNoTopSlope(i, j, ModContent.TileType<VerdantGrassLeaves>()) 
+                    && TileHelper.ActiveTypeNoTopSlope(i + 1, j, ModContent.TileType<VerdantGrassLeaves>());
                 if (doPlace && WorldGen.genRand.NextBool(VerdantGenConfiguration.LightbulbChance))
                 {
                     WorldGen.PlaceTile(i, j - 2, ModContent.TileType<VerdantLightbulb>(), true, false, -1, WorldGen.genRand.Next(3));
@@ -154,8 +163,9 @@ public partial class VerdantGenSystem
                     continue;
                 }
 
-                //beehive
-                doPlace = Helper.AreaClear(i, j - 2, 2, 2) && TileHelper.ActiveTypeNoTopSlope(i, j, ModContent.TileType<VerdantGrassLeaves>()) && TileHelper.ActiveTypeNoTopSlope(i + 1, j, ModContent.TileType<VerdantGrassLeaves>());
+                // Beehive
+                doPlace = Helper.AreaClear(i, j - 2, 2, 2) && TileHelper.ActiveTypeNoTopSlope(i, j, ModContent.TileType<VerdantGrassLeaves>()) 
+                    && TileHelper.ActiveTypeNoTopSlope(i + 1, j, ModContent.TileType<VerdantGrassLeaves>());
                 if (doPlace && WorldGen.genRand.NextBool(VerdantGenConfiguration.BeehiveChance))
                 {
                     WorldGen.PlaceTile(i, j - 2, ModContent.TileType<Beehive>(), true, false);
@@ -167,16 +177,24 @@ public partial class VerdantGenSystem
                 else if (!puff && NormalDecor(i, j))
                     continue;
 
-                //flower wall 2x2
+                // Flower wall 2x2
                 doPlace = Helper.AreaClear(i, j, 2, 2) && Helper.WalledSquare(i, j, 2, 2) && Helper.WalledSquareType(i, j, 2, 2, WallTypes[0]);
                 if (doPlace && WorldGen.genRand.NextBool(VerdantGenConfiguration.WallLightbulbChance))
                 {
                     int type = WorldGen.genRand.NextBool(13) ? ModContent.TileType<MountedLightbulb_2x2>() : ModContent.TileType<Flower_2x2>();
-                    GenHelper.PlaceMultitile(new Point(i, j), type, WorldGen.genRand.Next(type == ModContent.TileType<MountedLightbulb_2x2>() ? 2 : 4));
+                    int styleRange = type == ModContent.TileType<MountedLightbulb_2x2>() ? 2 : 4;
+
+                    if (WorldGen.genRand.NextBool(VerdantGenConfiguration.BowlfruitChance))
+                    {
+                        type = ModContent.TileType<BowlfruitTile>();
+                        styleRange = 1;
+                    }
+
+                    GenHelper.PlaceMultitile(new Point(i, j), type, WorldGen.genRand.Next(styleRange));
                     continue;
                 }
 
-                //flower wall 3x3
+                // Flower wall 3x3
                 doPlace = Helper.AreaClear(i, j, 3, 3) && Helper.WalledSquare(i, j, 3, 3) && Helper.WalledSquareType(i, j, 3, 3, WallTypes[0]);
                 if (doPlace && WorldGen.genRand.NextBool(VerdantGenConfiguration.WallLightbulbBigChance))
                 {

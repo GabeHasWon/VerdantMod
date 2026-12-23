@@ -168,6 +168,21 @@ GenConfigs: {
 					DisplayName: "[i:Verdant/PinkPuff] Probabilidad de resplandor esponjoso"
 					Tooltip: La probabilidad de que aparezcan resplandores esponjosos sobre superficies válidas.
 				}
+
+				DropberryChance: {
+					// DisplayName: "[i:Verdant/Dropberry] Dropberry Chance"
+					// Tooltip: The chance for a Dropberry to spawn in place of a vine during world generation.
+				}
+
+				BowlfruitChance: {
+					// DisplayName: "[i:Verdant/BowlFruit] Bowlfruit Chance"
+					// Tooltip: The chance for a Bowlfruit to spawn in place of a wall flower during world generation.
+				}
+
+				GrapecherryVineChance: {
+					// DisplayName: "[i:Verdant/Grapecherry] Dropberry Chance"
+					// Tooltip: The chance for a Grapecherry vine to spawn in place of a normal Verdant vine during world generation.
+				}
 			}
 		}
 

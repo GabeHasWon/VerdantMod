@@ -52,7 +52,7 @@ public class VerdantVine : ModTile, IFlowerTile
     public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
     {
         if (Main.tile[i, j + 1].TileType == Type)
-            WorldGen.KillTile(i, j + 1, false, false, true);
+            WorldGen.KillTile(i, j + 1, false, false, noItem);
     }
 
     public override void NearbyEffects(int i, int j, bool closer)

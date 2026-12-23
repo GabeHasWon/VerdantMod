@@ -1,7 +1,11 @@
 using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.Localization;
 using Terraria.ModLoader;
-using Verdant.Systems.ScreenText.Caches;
+using Terraria.ObjectData;
 using Verdant.Systems.ScreenText;
+using Verdant.Systems.ScreenText.Caches;
 
 namespace Verdant.Items.Verdant.Food;
 
@@ -22,5 +26,24 @@ public class Mystuber : FoodItem
             return null;
         }
         return ApotheosisDialogueCache.StartLine("$Mods.Verdant.ScreenText.Apotheosis.ItemInteractions.Mystuber", true);
+    }
+}
+
+public class MystuberTile : ModTile
+{
+    public override void SetStaticDefaults()
+    {
+        Main.tileNoAttach[Type] = true;
+        Main.tileLavaDeath[Type] = true;
+        Main.tileFrameImportant[Type] = true;
+        Main.tileSolidTop[Type] = false;
+        Main.tileSolid[Type] = false;
+
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
+        TileObjectData.newTile.CoordinateHeights = [18];
+        TileObjectData.addTile(Type);
+
+        AddMapEntry(new Color(52, 132, 134), CreateMapEntryName());
+        RegisterItemDrop(ModContent.ItemType<Mystuber>());
     }
 }

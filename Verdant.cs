@@ -111,6 +111,8 @@ public partial class VerdantMod : Mod
             return CallMethods.AnyRainAt(args[1..]);
         else if (message == "tearrain")
             return TearRainSystem.Raining;
+        else if (message == "addflower")
+            return Flowers.AddCrossmodFlower(args[1..]);
 
         throw new ArgumentException("[Verdant] Call didn't recieve a valid message! Valid messages are:\nInVerdant NearApotheosis SetVerdantArea AnyRainAt");
     }

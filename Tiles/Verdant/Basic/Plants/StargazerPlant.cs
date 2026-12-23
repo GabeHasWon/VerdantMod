@@ -54,18 +54,18 @@ public class StargazerPlant : ModTile, IFlowerTile
         }
     }
 
-    public Vector2[] GetOffsets() => new Vector2[] { new Vector2(16, 16) };
+    private static readonly Vector2[] Offsets = [new Vector2(16)];
+
+    public Vector2[] GetOffsets() => Offsets;
     public bool IsFlower(int i, int j) => true;
     public Vector2[] OffsetAt(int i, int j) => GetOffsets();
 
-    bool IFlowerTile.OnPollenate(int i, int j)
+    void IFlowerTile.OnPollenate(int i, int j)
     {
         if (WorldGen.PlayerLOS(i, j))
         {
             if (Main.netMode == NetmodeID.SinglePlayer)
                 NPC.NewNPC(new EntitySource_TileUpdate(i, j), (i + 1) * 16, (j + 1) * 16, ModContent.NPCType<LunarJelly>());
         }
-
-        return true;
     }
 }

@@ -138,9 +138,7 @@ public class Bumblebee : ModNPC
     private void SetSpawnInfo()
     {
         if (!WorldGen.InWorld(spawnPos.X, spawnPos.Y, 5) || Main.netMode == NetmodeID.MultiplayerClient)
-        {
             return;
-        }
 
         Tile tile = Main.tile[spawnPos];
 
@@ -166,11 +164,12 @@ public class Bumblebee : ModNPC
             honeyCount++;
 
             var pos = visitedFlowers.Last();
-
-            if (ModContent.GetModTile(Main.tile[pos].TileType) is not IFlowerTile flower)
+            ushort tileType = Main.tile[pos].TileType;
+            
+            if (!Flowers.FlowerIDs.TryGetValue(tileType, out var info))
                 return;
 
-            flower.OnPollenate(pos.X, pos.Y);
+            info.Pollination(pos.X, pos.Y);
         }
     }
 

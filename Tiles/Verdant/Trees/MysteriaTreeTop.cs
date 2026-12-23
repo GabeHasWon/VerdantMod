@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
@@ -27,7 +28,7 @@ public class MysteriaTreeTop : ModTile
 
         TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
         TileObjectData.newTile.AnchorBottom = new AnchorData(Terraria.Enums.AnchorType.AlternateTile, 1, 0);
-        TileObjectData.newTile.AnchorAlternateTiles = new int[] { ModContent.TileType<MysteriaTree>() };
+        TileObjectData.newTile.AnchorAlternateTiles = [ModContent.TileType<MysteriaTree>()];
         TileObjectData.addTile(Type);
     }
 
@@ -70,7 +71,9 @@ public class MysteriaTreeTop : ModTile
         if (rand == 1)
         {
             int type = Main.rand.NextBool() ? ModContent.ItemType<Walnut>() : ModContent.ItemType<Mystuber>();
-            Item.NewItem(new EntitySource_ShakeTree(x, y), (new Vector2(x, y) * 16) + new Vector2(Main.rand.Next(-56, 56), Main.rand.Next(-44, 44) - 66), type, Main.rand.Next(1, 4));
+            Range dropRange = type == ModContent.ItemType<Walnut>() ? 15..23 : 1..4;
+            int stack = Main.rand.Next(dropRange.Start.Value, dropRange.End.Value + 1);
+            Item.NewItem(new EntitySource_ShakeTree(x, y), (new Vector2(x, y) * 16) + new Vector2(Main.rand.Next(-56, 56), Main.rand.Next(-44, 44) - 66), type, stack);
         }
         else if (rand == 2)
         {
@@ -93,6 +96,10 @@ public class MysteriaTreeTop : ModTile
         Tile tile = Main.tile[i, j];
         int frameX = tile.TileFrameX / 18 * 22;
         Rectangle treeSource = new(0, frameX / 22 % 3 * 102 + 92, 196, 100);
+
+        if (frameX == 1)
+            treeSource.Y += 2;
+
         SpriteEffects effects = i % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
         
         TileSwaySystem.DrawTreeSway(i, j, tex, treeSource, new Vector2(8, 18), new Vector2(98, 100), effects, color);

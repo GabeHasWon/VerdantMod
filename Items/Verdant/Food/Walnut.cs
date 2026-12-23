@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
-using Verdant.Items.Verdant.Materials;
 using Verdant.Systems.ScreenText.Caches;
 using Verdant.Systems.ScreenText;
 
@@ -10,6 +9,7 @@ public class Walnut : FoodItem
 {
     internal override Color[] ParticleColors => [new Color(122, 75, 53)];
     internal override Point Size => new(30, 26);
+    internal override int BuffTime => 15 * 60;
 
     [DialogueCacheKey(nameof(ApotheoticItem) + "." + nameof(Walnut))]
     public override ScreenText Dialogue(bool forServer)

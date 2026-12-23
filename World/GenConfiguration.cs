@@ -173,6 +173,15 @@ public class VerdantGenConfiguration
 
     [BindToGenConfig(1, 150, 1, true, true, true)]
     public static int PuffChance { get; set; } = 60;
+
+    [BindToGenConfig(1, 600, 1, true, true, true)]
+    public static int DropberryChance { get; set; } = 120;
+
+    [BindToGenConfig(1, 600, 1, true, true, true)]
+    public static int BowlfruitChance { get; set; } = 120;
+
+    [BindToGenConfig(1, 600, 1, true, true, true)]
+    public static int GrapecherryVineChance { get; set; } = 180;
 }
 
 // Wrapper attribute used to mimic the in-house attributes used by Reforged. 

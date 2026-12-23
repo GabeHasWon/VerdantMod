@@ -10,5 +10,5 @@ public interface IFlowerTile
     public Vector2[] OffsetAt(int i, int j);
 
     /// <summary>Runs when pollinated by a <see cref="Bumblebee"/>. Return false if nothing happened. Returns false by default.</summary>
-    public bool OnPollenate(int i, int j) => false;
+    public void OnPollenate(int i, int j) { }
 }

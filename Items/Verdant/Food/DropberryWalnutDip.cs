@@ -4,7 +4,6 @@ using Verdant.Systems.ScreenText.Caches;
 using Verdant.Systems.ScreenText;
 using Terraria.ID;
 using Terraria;
-using Verdant.Items.Verdant.Materials;
 
 namespace Verdant.Items.Verdant.Food;
 
@@ -23,7 +22,7 @@ public class DropberryWalnutDip : FoodItem
         return true;
     }
 
-    public override void AddRecipes() => CreateRecipe().AddIngredient<Waterberry>(15).AddIngredient<LushLeaf>(5).AddIngredient<MysteriaBowl>().AddTile(TileID.CookingPots).Register();
+    public override void AddRecipes() => CreateRecipe().AddIngredient<Waterberry>(15).AddIngredient<Walnut>(5).AddIngredient<MysteriaBowl>().AddTile(TileID.CookingPots).Register();
 
     [DialogueCacheKey(nameof(ApotheoticItem) + "." + nameof(DropberryWalnutDip))]
     public override ScreenText Dialogue(bool forServer)

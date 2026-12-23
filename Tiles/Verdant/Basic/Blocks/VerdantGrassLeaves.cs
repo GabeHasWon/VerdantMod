@@ -6,6 +6,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Verdant.Items.Verdant.Food;
 using Verdant.Items.Verdant.Materials;
 using Verdant.Systems.TearRain;
 using Verdant.Tiles.Verdant.Basic.Cut;
@@ -49,6 +50,7 @@ public class VerdantGrassLeaves : ModTile, IVerdantGrassTile
             TileID.LivingWood, TileID.Stone, TileID.Dirt, TileID.Grass);
 
         Main.tileBrick[Type] = true;
+        TileID.Sets.CanBeDugByShovel[Type] = true;
 
         MineResist = 0.5f;
         RegisterItemDrop(ModContent.ItemType<LushLeaf>());
@@ -96,15 +98,21 @@ public class VerdantGrassLeaves : ModTile, IVerdantGrassTile
         else if (NormalGrowth(i, j))
             return true;
 
-        //vine
         if (TileHelper.ValidBottom(self) && !Framing.GetTileSafely(i, j + 1).HasTile && Main.rand.NextBool(3))
         {
             int type = Main.hardMode ? ModContent.TileType<LightbulbVine>() : ModContent.TileType<VerdantVine>();
-            WorldGen.PlaceTile(i, j + 1, type, true, false);
+
+            if (Main.rand.NextBool(120))
+                type = ModContent.TileType<GrapecherryVine>();
+
+            WorldGen.PlaceTile(i, j + 1, type, true);
+
             if (Main.netMode == NetmodeID.Server)
                 NetMessage.SendTileSquare(-1, i, j + 1, 1, TileChangeType.None);
+
             return true;
         }
+
         return false;
     }
 
@@ -221,7 +229,14 @@ public class VerdantGrassLeaves : ModTile, IVerdantGrassTile
     {
         Tile self = Framing.GetTileSafely(i, j);
 
-        //decor 1x1
+        // Dropberry
+        if (TearRainSystem.AnyRainingAt(j) && TileHelper.ValidTop(self) && !Framing.GetTileSafely(i, j + 1).HasTile && Main.rand.NextBool(150))
+        {
+            PlaceSynced(i, j + 1, ModContent.TileType<DropberryTile>(), (0, 3));
+            return true;
+        }
+
+        // Decor 1x1
         if (TileHelper.ValidTop(self) && !Framing.GetTileSafely(i, j - 1).HasTile && Main.rand.NextBool(5))
         {
             PlaceSynced(i, j - 1, Decor1x1Type(i, j, out int style), (0, style - 1));
@@ -378,6 +393,12 @@ public class VerdantGrassLeaves : ModTile, IVerdantGrassTile
 
         if (TileHelper.ValidTop(self) && !Framing.GetTileSafely(i, j - 1).HasTile)
         {
+            if (Main.rand.NextBool(90)) // Mystuber
+            {
+                PlaceSynced(i, j - 1, ModContent.TileType<MystuberTile>(), (0, 3));
+                return true;
+            }
+
             if (Main.rand.NextBool(6)) //Decor 1x2
             {
                 PlaceSynced(i, j - 2, ModContent.TileType<MysteriaDecor1x2>(), (0, 6));
@@ -426,7 +447,7 @@ public class VerdantGrassLeaves : ModTile, IVerdantGrassTile
         return false;
     }
 
-    private static void PlaceSynced(int i, int j, int type, (int min, int max) styleRange)
+    public static void PlaceSynced(int i, int j, int type, (int min, int max) styleRange)
     {
         WorldGen.PlaceTile(i, j, type, true, false, -1, Main.rand.Next(styleRange.min, styleRange.max + 1));
 

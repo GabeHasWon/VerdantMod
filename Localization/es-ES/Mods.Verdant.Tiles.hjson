@@ -76,3 +76,6 @@ LightbulbLeaves.MapEntry: Hojas bulbrillo
 TrimmedOvergrownBricks.MapEntry: Ladrillo gris frondoso ribeteado
 PuffDresser.MapEntry: Aparador frondoso
 Graves.MapEntry: Lápidas
+// DropberryTile.MapEntry: Dropberry Tile
+// MystuberTile.MapEntry: Mystuber Tile
+// BowlfruitTile.MapEntry: Bowlfruit Tile

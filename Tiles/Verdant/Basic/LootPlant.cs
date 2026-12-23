@@ -111,11 +111,9 @@ public class LootPlant : ModTile, IFlowerTile
     public bool IsFlower(int i, int j) => true;
     public Vector2[] OffsetAt(int i, int j) => GetOffsets();
 
-    bool IFlowerTile.OnPollenate(int i, int j)
+    void IFlowerTile.OnPollenate(int i, int j)
     {
         if (Main.rand.NextBool(20))
             DecreaseFrame(new(i, j));
-
-        return true;
     }
 }
