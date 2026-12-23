@@ -13,6 +13,7 @@ public abstract class FoodItem : ApotheoticItem
 	internal virtual int Rarity => ItemRarityID.Blue;
 	internal virtual bool Consumeable => true;
     internal virtual int BuffTime => 5 * 60 * 60;
+    internal virtual int BuffType => BuffID.WellFed;
 
 	public sealed override void SetStaticDefaults()
 	{
@@ -39,9 +40,10 @@ public abstract class FoodItem : ApotheoticItem
 		Item.autoReuse = false;
 		Item.UseSound = SoundID.Item2;
 		Item.buffTime = BuffTime;
-		Item.buffType = BuffID.WellFed;
+        Item.buffType = BuffType;
 
-		Defaults();
+
+        Defaults();
 	}
 
 	public virtual void StaticDefaults() { }

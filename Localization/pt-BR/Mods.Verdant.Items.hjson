@@ -1848,3 +1848,72 @@ SnailPin: {
 	// DisplayName: Snail Pin
 	// Tooltip: ""
 }
+
+BerryBowlBowl: {
+	// DisplayName: Berry Bowl Bowl
+	/* Tooltip:
+		'''
+		Grants the effects of the Builder potion for 5 minutes
+		'Sliced bowlfruit in a waterberry dip and leaf garnish'
+		''' */
+}
+
+DropberryWalnutDip: {
+	// DisplayName: Dropberry Walnut Dip
+	/* Tooltip:
+		'''
+		Grants the effects of the Calm potion for 5 minutes
+		'Sliced walnuts with a dropberry dip'
+		''' */
+}
+
+FreshSalad: {
+	// DisplayName: Fresh Salad
+	/* Tooltip:
+		'''
+		Grants the effects of the Mana Regeneration potion for 5 minutes
+		'Leaf sprout salad with waterberries'
+		''' */
+}
+
+GrapecherryBrothBowl: {
+	// DisplayName: Grapecherry Broth Bowl
+	/* Tooltip:
+		'''
+		Grants the effects of the Endurance potion for 5 minutes
+		'Grapecherries suspended in a lush leaf broth in a bowlfruit'
+		''' */
+}
+
+HoneyedMystuberBowl: {
+	// DisplayName: Honeyed Mystuber Bowl
+	/* Tooltip:
+		'''
+		Grants the effects of the Lifeforce potion for 5 minutes
+		'Sliced, grilled and honeyed cut mystuber with a red petal garnish'
+		''' */
+}
+
+LushBowl: {
+	// DisplayName: Lush Bowl
+	// Tooltip: Can be used to hold various meals
+}
+
+MysteriaBowl: {
+	// DisplayName: Mysteria Bowl
+	// Tooltip: "{$LushBowl.Tooltip}"
+}
+
+SweetSoupBowl: {
+	// DisplayName: Sweet Soup Bowl
+	/* Tooltip:
+		'''
+		Grants the effects of the Swiftness potion for 5 minutes
+		'Sliced and boiled mystuber and waterberries in a dropberry broth in a bowlfruit'
+		''' */
+}
+
+WaterberryJam: {
+	// DisplayName: Waterberry Jam
+	// Tooltip: "'Much more filling than single waterberries!'"
+}

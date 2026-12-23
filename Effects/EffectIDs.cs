@@ -13,10 +13,11 @@ public class EffectIDs : ILoadable
     //Normal shaders
     public const string TextWobble = "Verdant/Effects/Text/TextWobble";
 
-    public static readonly Asset<Effect> TextWobbleEffect = ModContent.Request<Effect>(TextWobble);
+    public static Asset<Effect> TextWobbleEffect { get; private set; }
 
     void ILoadable.Load(Mod mod)
     {
+        TextWobbleEffect = ModContent.Request<Effect>(TextWobble);
     }
 
     void ILoadable.Unload()

@@ -49,7 +49,8 @@ public class VerdantGrassLeaves : ModTile, IVerdantGrassTile
             TileID.LivingWood, TileID.Stone, TileID.Dirt, TileID.Grass);
 
         Main.tileBrick[Type] = true;
-        
+
+        MineResist = 0.5f;
         RegisterItemDrop(ModContent.ItemType<LushLeaf>());
     }
 

@@ -13,6 +13,7 @@ public class LushSoil : ModTile
         QuickTile.MergeWith(Type, TileID.Dirt, TileID.Mud, ModContent.TileType<VerdantGrassLeaves>(), ModContent.TileType<VerdantPinkPetal>(), 
             ModContent.TileType<VerdantRedPetal>(), TileID.Glass, TileID.Chlorophyte);
 
+        MineResist = 0.5f;
         Main.tileBrick[Type] = true;
     }
 }

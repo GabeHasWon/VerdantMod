@@ -1,8 +1,11 @@
-1.3.1.5
-- Added Spirit Reforged point of interest support, and pins for them too
-- Improved the readme/documented Mod.Call functionality
-- Reduced the texture size of the Lush Wood Sofa item
-- Made all of Verdant's post-generation logic run late in generation instead of after it, allowing for better compatibility
-- Structure-protected each of the three Verdant structures
-- Made incomparably massive improvements to the efficiency of the mod's bezier generation, namely stopping some occasional massive generation slowdown
-- Darkened the Verdant Leaf Wall sprite to improve contrast
+1.3.2
+--- the Food Update ---
+Additions:
+- Added Lush and Mysteria Bowls
+- Added seven new craftable foods - Berry Bowl Bowl, Dropberry Walnut Dip, Fresh Salad, Grapecherry Broth Bowl, Honeyed Mystuber Bowl, Sweet Soup Bowl and Waterberry Jam
+
+Changes:
+- Improved the sprites for the Red Petal, Bowlfruit, Grapecherry and Waterberry
+- Made both Lush Leaf and Lush Soil blocks easier to break, now are like Dirt or Mud
+- Added recipe for Lush Fences
+- Fixed an issue where either of Verdant's rope tiles would place very rapidly if the rope they're building off of has other ropes but themselves

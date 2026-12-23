@@ -377,5 +377,42 @@ Apotheosis: {
 			2: Or, perhaps, just perhaps,
 			3: they lie in your future instead?
 		}
+
+		WaterberryJam: {
+			0: Oh, a jam?
+			1: I had never thought this would be made from our creations.
+			2: ...how wonderful.
+		}
+
+		SweetSoupBowl: {
+			0: What a wonderful combination!
+			1: It's an art I can't access,
+			2: but we're glad you can.
+		}
+
+		GrapecherryBrothBowl: {
+			0: ...it can be tough.
+			1: To not taste anymore.
+		}
+
+		HoneyedMystuberBowl: {
+			0: How divine!
+			1: I can't partake, but enjoy!
+		}
+
+		FreshSalad: {
+			0: Simplicity is often key.
+			1: Do you enjoy our leaves?
+		}
+
+		DropberryWalnutDip: {
+			0: Oh? How curious.
+			1: Perhaps we should create more variety as well.
+		}
+
+		BerryBowlBowl: {
+			0: Ah, a soup to mend the soul.
+			1: Enjoy it fully.
+		}
 	}
 }
