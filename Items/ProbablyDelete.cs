@@ -1,16 +1,10 @@
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Verdant.Systems.ScreenText;
-using Verdant.Systems.ScreenText.Caches;
-using Verdant.Tiles.Verdant.Basic;
-using Verdant.Tiles.Verdant.Basic.Plants;
 using Verdant.Walls;
 using Verdant.World;
-using static SpiritReforged.Common.WorldGeneration.GenTypes;
 
 namespace Verdant.Items;
 
@@ -66,10 +60,6 @@ public class ProbablyDelete : ModItem
         //Point16 pos = Main.MouseWorld.ToTileCoordinates16();
         //WorldGen.PlaceObject(pos.X, pos.Y, ModContent.TileType<Graves>(), true, 3);
         //DialogueCacheAutoloader.SyncPlay(nameof(ApotheosisDialogueCache) + ".Eye");
-        return true;
-
-        Tile tile = Main.tile[Main.MouseWorld.ToTileCoordinates()];
-        tile.HasTile = false;
         return true;
     }
 }

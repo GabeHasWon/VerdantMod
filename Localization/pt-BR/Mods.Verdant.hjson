@@ -14,6 +14,12 @@ TileInteraction: {
 
 ApotheosisName: Apoteose
 ApotheosisFullName: Apoteose
+// LushShop: Lush Shop
+
+ThornExplosionDeath: {
+	// 0: "{0} couldn't handle the corruption."
+	// 1: The thorn cut too deep into {0}'s soul.
+}
 
 # Try to keep these short, the text looks weird if it's too long
 VineHookLines: {

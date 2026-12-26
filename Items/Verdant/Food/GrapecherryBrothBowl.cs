@@ -4,6 +4,7 @@ using Verdant.Systems.ScreenText.Caches;
 using Verdant.Systems.ScreenText;
 using Terraria.ID;
 using Terraria;
+using Verdant.Items.Verdant.Materials;
 
 namespace Verdant.Items.Verdant.Food;
 
@@ -20,7 +21,7 @@ public class GrapecherryBrothBowl : FoodItem
         return true;
     }
 
-    public override void AddRecipes() => CreateRecipe().AddIngredient<Waterberry>(10).AddIngredient(ItemID.Bottle).AddTile(TileID.CookingPots).Register();
+    public override void AddRecipes() => CreateRecipe().AddIngredient<Grapecherry>().AddIngredient<LushLeaf>().AddIngredient<BowlFruit>().AddTile(TileID.CookingPots).Register();
 
     [DialogueCacheKey(nameof(ApotheoticItem) + "." + nameof(GrapecherryBrothBowl))]
     public override ScreenText Dialogue(bool forServer)

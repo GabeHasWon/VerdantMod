@@ -9,6 +9,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Verdant.Drawing;
 using Verdant.Projectiles.Particles;
@@ -58,7 +59,7 @@ internal class SmallThorn : ModNPC, IDrawAdditive
         NPC.aiStyle = -1;
         NPC.HitSound = SoundID.Critter;
         NPC.DeathSound = SoundID.NPCDeath4;
-        SpawnModBiomes = new int[1] { ModContent.GetInstance<Scenes.VerdantBiome>().Type };
+        SpawnModBiomes = [ModContent.GetInstance<Scenes.VerdantBiome>().Type];
     }
 
     public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
@@ -139,7 +140,7 @@ internal class SmallThorn : ModNPC, IDrawAdditive
             Player plr = Main.player[i];
 
             if (plr.active && !plr.dead && plr.DistanceSQ(NPC.Center) < ExplosionRadiusSquared * 1.2f)
-                plr.Hurt(PlayerDeathReason.ByCustomReason($"{plr.name} couldn't handle the corruption."), Main.DamageVar(NPC.damage * 2), 0);
+                plr.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromKey("Mods.Verdant.ThornExplosionDeath." + Main.rand.Next())), Main.DamageVar(NPC.damage * 2), 0);
         }
 
         NPC.life = 0;
